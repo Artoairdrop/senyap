@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senyap — Private Payout Agent</title>
+<meta name="description" content="Pay your creators and community privately with AnomaPay on BNB Smart Chain. Prove it selectively.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">S</span> Senyap</div>
+  <p class="tag">Pay your people privately. <em>Prove it selectively.</em></p>
+  <p class="sub">A payout agent for creators &amp; communities, built on AnomaPay shielded transfers on BNB Smart Chain.
+  The public sees a pool. Your people see their pay. Nobody sees the list.</p>
+  <p class="honest">Prototype: batch planning, agent guardrails, leak check and receipts run locally today.
+  Live shielded settlement plugs into the Anoma App SDK — see <code>docs/sdk-integration.md</code>. No funds move in this demo.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Payout batch</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Pay Address</th><th>Amount (USDT)</th><th>Note</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="row-actions">
+      <button id="add">+ Add recipient</button>
+      <button id="demo">Load demo batch</button>
+      <strong id="total"></strong>
+    </div>
+    <ul id="errors" class="errors"></ul>
+    <details>
+      <summary>Import from spreadsheet (CSV)</summary>
+      <p class="hint">One recipient per line: <code>name,payAddress,amount,note</code></p>
+      <textarea id="csv" rows="4" placeholder="Sari,&lt;Pay Address&gt;,50,Creator payout"></textarea>
+      <div class="row-actions"><button id="importCsv">Import batch</button></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>2 · Agent mandate</h2>
+    <p class="hint">The agent may only pay inside limits the owner set. Above the approval threshold, a human must say yes.</p>
+    <div class="grid">
+      <label>Budget cap (USDT)<input id="budget" inputmode="decimal" value="500"></label>
+      <label>Per-person cap (USDT)<input id="perPerson" inputmode="decimal" value="100"></label>
+      <label>Approval above (USDT)<input id="approval" inputmode="decimal" value="200"></label>
+    </div>
+    <ul id="policy" class="checks"></ul>
+  </section>
+
+  <section class="card">
+    <h2>3 · Privacy leak check</h2>
+    <p class="hint">Shielded transfers hide sender, amount and recipient inside the pool. Habits around the payment can still fingerprint people — Senyap checks them before you pay.</p>
+    <ul id="leaks" class="checks"></ul>
+  </section>
+
+  <section class="card">
+    <h2>4 · Who sees what</h2>
+    <div class="tabs">
+      <button data-view="public" class="active">Public</button>
+      <button data-view="recipient">A recipient</button>
+      <button data-view="organizer">Organizer</button>
+    </div>
+    <ul id="view" class="checks"></ul>
+  </section>
+
+  <section class="card">
+    <h2>5 · Selective-disclosure receipt</h2>
+    <p class="hint">Need to prove one payout — to an accountant, a sponsor, an auditor — without exposing everyone else?
+    Generate a hashed receipt for a single recipient.</p>
+    <div class="row-actions">
+      <select id="receiptFor"></select>
+      <button id="receipt">Generate receipt</button>
+    </div>
+    <pre id="receiptOut" hidden></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Senyap · BNB Chain Privacy Hackathon · AnomaPay track · Shielding and unshielding edges are public on-chain;
+  transfers inside the AnomaPay shielded pool are visible only to the parties involved.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
