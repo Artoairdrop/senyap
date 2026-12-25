@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Senyap — Private Payout Agent</title>
 <meta name="description" content="Pay your creators and community privately with AnomaPay on BNB Smart Chain. Prove it selectively.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Senyap — Private Payout Agent">
+<meta property="og:description" content="Pay your people privately. Prove it selectively. A payout agent for creators &amp; communities on AnomaPay shielded transfers, BNB Smart Chain.">
+<meta property="og:url" content="https://artoairdrop.github.io/senyap/">
+<meta property="og:image" content="https://artoairdrop.github.io/senyap/docs/screenshot-batch.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Senyap — Private Payout Agent">
+<meta name="twitter:description" content="Pay your people privately. Prove it selectively.">
+<meta name="twitter:image" content="https://artoairdrop.github.io/senyap/docs/screenshot-batch.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,10 +31,12 @@
 <main>
   <section class="card">
     <h2>1 · Payout batch</h2>
+    <div class="table-wrap">
     <table>
-      <thead><tr><th>Name</th><th>Pay Address</th><th>Amount (USDT)</th><th>Note</th><th></th></tr></thead>
+      <thead><tr><th scope="col">Name</th><th scope="col">Pay Address</th><th scope="col">Amount (USDT)</th><th scope="col">Note</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
+    </div>
     <div class="row-actions">
       <button id="add">+ Add recipient</button>
       <button id="demo">Load demo batch</button>
@@ -33,7 +46,7 @@
     <details>
       <summary>Import from spreadsheet (CSV)</summary>
       <p class="hint">One recipient per line: <code>name,payAddress,amount,note</code></p>
-      <textarea id="csv" rows="4" placeholder="Sari,&lt;Pay Address&gt;,50,Creator payout"></textarea>
+      <textarea id="csv" rows="4" aria-label="CSV batch import" placeholder="Sari,&lt;Pay Address&gt;,50,Creator payout"></textarea>
       <div class="row-actions"><button id="importCsv">Import batch</button></div>
     </details>
   </section>
@@ -70,10 +83,22 @@
     <p class="hint">Need to prove one payout — to an accountant, a sponsor, an auditor — without exposing everyone else?
     Generate a hashed receipt for a single recipient.</p>
     <div class="row-actions">
-      <select id="receiptFor"></select>
+      <select id="receiptFor" aria-label="Receipt recipient"></select>
       <button id="receipt">Generate receipt</button>
     </div>
     <pre id="receiptOut" hidden></pre>
+  </section>
+
+  <section class="card">
+    <h2>6 · Settlement preview (SDK dry run)</h2>
+    <p class="hint">Exactly what live settlement will submit through the Anoma App SDK:
+    shield the batch total, then one atomic shielded transfer to every receiver.
+    This preview validates the batch and mandate and prints the payload —
+    it moves no funds and needs no keys.</p>
+    <div class="row-actions">
+      <button id="preview">Preview SDK payload</button>
+    </div>
+    <pre id="previewOut" hidden></pre>
   </section>
 </main>
 

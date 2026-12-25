@@ -3,6 +3,14 @@
 Prototype today: local planning/guardrails/leak-check/receipts, unit-tested.
 Live settlement is a config-gated adapter, not a rewrite.
 
+Already in the repo: `sdk-adapter.js` implements the mapping below as a
+**dry-run preview** (`buildTransferPreview`, unit-tested in
+`tests/sdk-adapter.test.js`, wired to section 6 of the app). It validates the
+batch and mandate, refuses blocked batches, flags owner approval, surfaces leak
+warnings, and emits the exact mint + multi-receiver payload (micro-unit amounts,
+receivers summing exactly to the mint). It makes no network calls and holds no
+keys — live submission is the only step left once credentials arrive.
+
 ## Prerequisites (from docs.anoma.net/build-simple-app)
 
 - `npm install @anomaorg/anoma-app-sdk wagmi viem` (Node >= 22)

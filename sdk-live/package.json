@@ -1,0 +1,1 @@
+{"dependencies":{"@anomaorg/anoma-app-sdk":"2.0.1"},"description":"Real Anoma App SDK checks for Senyap: keyring/Pay Address generation and batch validation. No network, no funds.","engines":{"node":">=22"},"name":"senyap-sdk-live","private":true,"scripts":{"demo":"node check-batch.mjs","new-address":"node pay-address.mjs"},"type":"module"}
